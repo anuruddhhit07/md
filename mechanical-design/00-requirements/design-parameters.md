@@ -84,7 +84,7 @@ The following values must remain unset until the relevant interfaces and enginee
 | TBD-010 | Cam groove centreline/profile | To be calculated | Required displacement law, dwell and transition design. |
 | TBD-011 | Groove width and depth | To be calculated | Roller diameter, running clearance, retention and contact strength. |
 | TBD-012 | Cam shaft diameter | To be determined | Torque, bearing arrangement and shaft strength. |
-| TBD-013 | Fork stroke | To be defined | Required external output movement and interface geometry. |
+| TBD-013 | Fork stroke | **5 mm provisional prototype baseline (approved); final value adjustable** | Use 5 mm for the first numerical cam-profile calculation and parametric CAD prototype. Revisit against the external lever/pawl interface before final integration or manufacturing release. |
 | TBD-014 | Fork dimensions | To be determined | Stroke, stiffness, guidance and connection interface. |
 | TBD-015 | Follower roller diameter | To be selected | Groove curvature, contact stress and packaging. |
 | TBD-016 | Follower pin diameter | To be determined | Follower load and bearing/contact arrangement. |
