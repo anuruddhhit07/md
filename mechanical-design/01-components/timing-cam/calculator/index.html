@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timing Cam Design Calculator</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">MECHANICAL DESIGN · COMPONENT 01</p>
+      <h1>Timing Cam Design Calculator</h1>
+      <p class="intro">Explore the timing schedule and fork kinematics using the controlled design baseline. Geometry inputs remain separate until they are approved.</p>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">CONTROLLED BASELINE</p><h2>Approved and provisional parameters</h2></div><span class="status">Baseline loaded</span></div>
+      <div class="baseline-grid">
+        <div><span>Fork Position A</span><strong>0 mm</strong><small>Provisional datum</small></div>
+        <div><span>Fork Position B</span><strong>+5 mm</strong><small>Provisional prototype value</small></div>
+        <div><span>Fork stroke</span><strong>5 mm</strong><small>Derived from A and B</small></div>
+        <div><span>Input : cam</span><strong>10 : 1</strong><small>Fixed reduction</small></div>
+        <div><span>Cam cycle</span><strong>360°</strong><small>One complete revolution</small></div>
+        <div><span>Stationary dwell</span><strong>70 : 30</strong><small>A dwell : B dwell</small></div>
+      </div>
+      <p class="note">The 70:30 value is the ratio of the two stationary dwell periods, not 70% and 30% of the complete cycle. The two transitions occupy the remaining angle.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">DESIGN INPUTS</p><h2>Timing and motion law</h2>
+      <div class="input-grid">
+        <label>A→B transition α (degrees)<input id="alpha" type="number" min="0.1" max="359.8" step="0.1" placeholder="Required"></label>
+        <label>B→A transition β (degrees)<input id="beta" type="number" min="0.1" max="359.8" step="0.1" placeholder="Required"></label>
+        <label>Motion law<select id="motionLaw"><option value="quintic">Quintic 3-4-5 (working candidate)</option><option value="cycloidal">Cycloidal (comparison)</option></select></label>
+        <label>Input speed (RPM, optional)<input id="inputRpm" type="number" min="0.001" step="any" placeholder="Optional — time-domain results"></label>
+      </div>
+      <div class="actions"><button id="calculate" type="button">Calculate profile</button><button id="reset" class="secondary" type="button">Reset inputs</button></div>
+      <p id="message" class="message" role="status">Enter both transition angles to calculate a profile. No angles are assumed.</p>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">CALCULATED OUTPUT</p><h2>Timing schedule</h2></div><span class="status" id="checkStatus">Checks pending</span></div>
+      <div id="timingResults" class="result-grid"></div>
+      <h3>Segment schedule</h3>
+      <div class="table-wrap"><table><thead><tr><th>Segment</th><th>Start (cam °)</th><th>End (cam °)</th><th>Fork state</th></tr></thead><tbody id="segments"></tbody></table></div>
+      <h3>Peak angular kinematics</h3>
+      <p class="subtle">Derivatives are with respect to cam angle in radians.</p>
+      <div class="table-wrap"><table><thead><tr><th>Transition</th><th>Peak |dx/dθ| (mm/rad)</th><th>Peak |d²x/dθ²| (mm/rad²)</th><th>Peak |d³x/dθ³| (mm/rad³)</th></tr></thead><tbody id="peaks"></tbody></table></div>
+      <div id="timeResults"></div>
+      <h3>Input-shaft synchronization</h3>
+      <p class="subtle">At 10:1 reduction, every 1° of cam rotation corresponds to 10° of input rotation. One input revolution advances the cam by 36°.</p>
+      <div class="table-wrap"><table><thead><tr><th>Boundary</th><th>Cam angle</th><th>Input rotations</th></tr></thead><tbody id="sync"></tbody></table></div>
+      <h3>Fork displacement profile</h3><div class="chart"><svg id="displacementChart" viewBox="0 0 900 300" role="img" aria-label="Fork displacement versus cam angle"></svg></div>
+      <h3>Fork velocity profile</h3><div class="chart"><svg id="velocityChart" viewBox="0 0 900 300" role="img" aria-label="Fork angular velocity versus cam angle"></svg></div>
+      <h3>Fork acceleration profile</h3><div class="chart"><svg id="accelerationChart" viewBox="0 0 900 300" role="img" aria-label="Fork angular acceleration versus cam angle"></svg></div>
+      <div class="actions"><button id="downloadCsv" type="button">Download profile CSV</button></div>
+      <p class="note">The generated CSV contains the sampled fork motion and input-shaft synchronization. It is not a physical groove-wall or manufacturing file.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">GEOMETRY INPUT GATE</p><h2>Roller-centre path</h2>
+      <p class="note">A unique numerical groove cannot be calculated until the guide offset, roller radius and running clearance are supplied. These are deliberately not assigned placeholder values.</p>
+      <div class="input-grid">
+        <label>Guide offset e (mm)<input id="guideOffset" type="number" step="any" placeholder="TBD"></label>
+        <label>Roller radius r_f (mm)<input id="rollerRadius" type="number" min="0.001" step="any" placeholder="TBD"></label>
+        <label>Running clearance c (mm)<input id="clearance" type="number" min="0" step="any" placeholder="TBD"></label>
+      </div>
+      <p id="geometryMessage" class="message">Geometry calculation locked until all three independent geometry inputs are provided. No groove wall is generated by this calculator yet.</p>
+    </section>
+    <footer>Engineering calculator · Baseline: Stage 3–6 timing-cam documents · Review and validate before CAD or manufacture.</footer>
+  </main>
+  <script type="module" src="./calculator.js"></script>
+</body>
+</html>
