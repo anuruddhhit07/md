@@ -1,8 +1,8 @@
 # Stage 5 — Fork Output Interface and Stroke Definition
 
 **Document:** Fork Output Interface and Stroke Definition — Stage 5  
-**Revision:** 0.1  
-**Status:** Interface-definition plan — physical interface and stroke remain TBD  
+**Revision:** 0.2  
+**Status:** Functional interface concept clarified — detailed geometry and numerical stroke remain TBD  
 **Parent:** [Stage 4 Cam Groove Geometry and Parametric CAD Preparation](cam-groove-geometry-and-parametric-cad-preparation.md)  
 **Timing basis:** [Stage 3 Timing Schedule and Cam Motion Calculation](timing-schedule-and-motion-calculation.md)  
 **Architecture basis:** [Stage 2 Timing Cam and Follower Engineering Plan](timing-cam-follower-design-plan.md)  
@@ -38,7 +38,9 @@ The timing-cam module remains an independent mechanism with:
 - A linearly translating fork with two defined positions.
 - A repeating A → B → A sequence.
 
-The fork transfers movement to an external mechanism. The exact external connection has not yet been defined in the available design baseline. In particular, this stage does not assume that the fork directly engages the radial ring-gear locking pawl.
+The fork transfers movement to an external mechanism. The interface concept has now been clarified: the fork pushes a spring-loaded pivoting lever that carries a ratchet-style locking pawl. The pawl remains mechanically connected to the lever throughout its movement. The spring biases the lever and pawl toward the default engaged condition; the fork actively pushes the lever against the spring to release the pawl.
+
+The external mechanism remains outside the timing-cam module boundary. Stage 5 defines only the mating interface and movement required at the fork output. It does not dimension or fully design the ring gear, pawl, lever, spring, pivot or their supporting base.
 
 ## 3. Position A and Position B Must Be Defined as Physical Interfaces
 
@@ -57,6 +59,25 @@ For each position, the interface definition must identify:
 | External mechanism state | TBD | TBD |
 
 Do not infer the meaning of A or B from the dwell ratio. The 70:30 ratio determines the relative stationary dwell periods; it does not define the physical engagement geometry.
+
+### 3.1 Agreed external actuation concept
+
+The current conceptual control chain is:
+
+**Timing cam → roller follower → translating fork → pivoting spring-loaded lever → attached locking pawl → ring-gear teeth.**
+
+The operating sequence is:
+
+1. **Position A / default locked:** The fork is away from the lever's release contact (or otherwise does not apply release displacement). The spring biases the lever and its attached pawl into engagement with the ring-gear teeth. The engaged locking geometry must prevent ring-gear rotation in both clockwise and counterclockwise directions.
+2. **A-to-B actuation:** The cam drives the fork toward the lever. The fork pushes the lever against the spring force. The lever and pawl move together because the pawl remains mechanically connected to the lever.
+3. **Position B / controlled released:** The pawl clears the ring-gear teeth sufficiently to permit rotation in either direction. The cam/follower/fork system maintains the commanded released position during the relevant dwell, subject to the final cam and interface design.
+4. **B-to-A return:** The cam moves the fork away from the lever. The spring returns the lever and attached pawl toward engagement. The pawl re-engages when the tooth geometry and relative angular alignment permit safe engagement.
+
+The spring establishes the default locked bias; it is not itself the positive locking feature. Bidirectional restraint must come from the engaged pawl/tooth geometry and its supporting structure, not friction or spring pressure alone.
+
+**Important design verification:** A conventional one-way ratchet profile is not acceptable. The eventual locking geometry must provide positive restraint in both rotational directions. Whether this is achieved by one specially shaped pawl, a paired-pawl arrangement or another positive-lock geometry remains open for the external locking-mechanism design. Stage 5 does not select that detailed geometry.
+
+The timing cam module is responsible for commanded fork position and travel. The external locking mechanism is responsible for converting that travel into reliable bidirectional locking and release. Tooth alignment, engagement impact, torque-loaded release force, spring sizing and safe re-engagement require separate analysis.
 
 ## 4. Fork Stroke Definition
 
@@ -184,22 +205,28 @@ Each value must include its source: measurement, interface drawing, calculation 
 
 ## 11. Inputs Still Needed
 
-The current design record does not yet identify the exact external feature engaged by the fork or the physical separation between its two required states.
+The functional external feature and the two operating states are now identified at concept level: the fork pushes a spring-loaded pivoting lever carrying a pawl; the spring-biased default state locks the ring gear in both directions, and fork actuation releases it. The detailed geometry and numerical separation between these states remain undefined.
 
-The next interface-definition action therefore requires the actual external mechanism arrangement, specifically:
+The remaining interface-definition inputs are:
 
-1. The component or feature the fork must engage or move.
-2. What the fork must do in Position A.
-3. What the fork must do in Position B.
-4. A sketch, drawing or dimensions showing the two positions, if available.
+1. A sketch, drawing or CAD view showing the fork contact point on the lever and the lever pivot.
+2. The lever's angular positions in the engaged and released states, or enough dimensions to derive them.
+3. Pawl engagement depth and the minimum clearance required to clear the ring-gear teeth, including tolerance and deflection allowances.
+4. The fork's intended contact feature (for example, a pad, pin, slot or clevis) and its datum.
+5. The spring arrangement and force direction, at least conceptually; spring rate and preload may remain TBD pending load analysis.
+6. The expected ring-gear torque/load conditions during locking and release, including whether release may be commanded while the pawl is torque-loaded.
 
-The external mechanism can remain outside the timing-cam module. Only its mating interface and required movement need to be defined here.
+The external locking mechanism remains outside the timing-cam module. Only its fork mating interface and required linear movement are used to derive the timing module's output stroke.
 
 ## 12. Stage 5 Review and Approval Gate
 
 Before freezing the fork stroke, review and approve:
 
-- [ ] The actual external feature controlled by the fork is identified.
+- [x] The external feature controlled by the fork is identified at concept level: a spring-loaded pivoting lever carrying a ring-gear locking pawl.
+- [x] The default condition is spring-biased pawl engagement, locking the ring gear in both rotational directions.
+- [x] The commanded condition is fork-driven lever movement that clears the pawl from the ring-gear teeth.
+- [x] The pawl remains mechanically connected to the lever throughout its movement.
+- [ ] The detailed pawl/tooth geometry is demonstrated to provide positive bidirectional locking.
 - [ ] Position A is defined as a physical interface condition.
 - [ ] Position B is defined as a physical interface condition.
 - [ ] A repeatable fork measurement datum is identified.
@@ -209,8 +236,8 @@ Before freezing the fork stroke, review and approve:
 - [ ] Guide reactions and the intended load path are understood.
 - [ ] The stroke fits the proposed independent module envelope.
 
-**Stage 5 outcome:** The method for defining the fork stroke and output interface is established. The actual interface geometry and numerical stroke remain TBD until the external mating mechanism is defined.
+**Stage 5 outcome:** The fork's external actuation concept and functional states are now established. The fork pushes a spring-loaded pivoting lever carrying a pawl; spring bias provides the default engaged state, and fork actuation produces release. The engaged locking geometry must restrain the ring gear in both directions. The detailed fork-to-lever contact geometry, lever pivot geometry, engagement depth, release clearance, force envelope and numerical fork stroke remain TBD. Stage 5 is therefore functionally clarified but the numerical stroke is not yet approved.
 
-**Next stage after interface approval:** Numerical Cam Profile Calculation and Parametric CAD Prototype. This will use the approved fork stroke and interface coordinates, together with transition-angle, speed, load and follower-geometry inputs, to calculate and validate a numerical groove profile.
+**Next action:** Complete the interface sketch or drawing showing the fork, lever pivot, lever contact point and pawl positions in both states. Derive the required fork stroke from the lever movement and required pawl engagement/release clearances. Once the stroke and remaining numerical inputs are approved, proceed to Numerical Cam Profile Calculation and Parametric CAD Prototype. That work will also require transition-angle, speed, load and follower-geometry inputs.
 
 **Design control principle:** The fork stroke is an output-interface requirement. Derive it from the two required mechanical states; do not invent it from the cam.
