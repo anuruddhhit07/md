@@ -1,8 +1,8 @@
 # Stage 5 — Fork Output Interface and Stroke Definition
 
 **Document:** Fork Output Interface and Stroke Definition — Stage 5  
-**Revision:** 0.2  
-**Status:** Functional interface concept clarified — detailed geometry and numerical stroke remain TBD  
+**Revision:** 0.3  
+**Status:** Functional interface clarified — 5 mm provisional prototype stroke approved; final external-interface stroke remains adjustable  
 **Parent:** [Stage 4 Cam Groove Geometry and Parametric CAD Preparation](cam-groove-geometry-and-parametric-cad-preparation.md)  
 **Timing basis:** [Stage 3 Timing Schedule and Cam Motion Calculation](timing-schedule-and-motion-calculation.md)  
 **Architecture basis:** [Stage 2 Timing Cam and Follower Engineering Plan](timing-cam-follower-design-plan.md)  
@@ -99,7 +99,7 @@ The sign of the movement must also be recorded so that the positive coordinate d
 
 The reference point used to measure x must be a repeatable feature on the fork carriage, such as a defined datum face or pin centre. The exact feature remains to be selected from the actual fork design.
 
-**No numerical value for x_A, x_B or S is assigned in this stage.**
+**Provisional prototype baseline (approved):** Set the fork reference coordinate to x_A = 0 mm at Position A and x_B = +5 mm at Position B, giving S = 5 mm. This is a convenient local datum convention for the first numerical cam-profile calculation and parametric CAD prototype. It is not a claim that the external lever/pawl mechanism has been dimensioned, nor is it a final manufacturing stroke. The stroke may be revised when the external interface, required pawl clearance, loads and packaging are established.
 
 ## 5. Method for Deriving the Required Stroke
 
@@ -115,7 +115,7 @@ Derive the stroke from the external interface in the following order:
 8. Calculate S = |x_B − x_A|.
 9. Verify that the resulting stroke is compatible with the available module envelope and the proposed follower guide arrangement.
 
-The stroke must not be selected solely to simplify the cam profile, reduce cam diameter or make an illustrative CAD model easier to render.
+The 5 mm prototype baseline is an explicit development assumption approved to allow the independent timing-cam module to progress. It must not be represented as a measured external-interface requirement or final stroke. The stroke must not be selected solely to simplify the cam profile, reduce cam diameter or make an illustrative CAD model easier to render.
 
 If the external mechanism has overtravel, lost motion or a separate compliant connection, document it explicitly. Do not silently include such movement in the cam stroke.
 
@@ -192,7 +192,7 @@ Once the interface has been defined and reviewed, update the design-parameter re
 
 | Parameter | Required update |
 |---|---|
-| Fork stroke S | Approved measured or derived value, with units |
+| Fork stroke S | 5 mm provisional prototype baseline; final value to be derived/verified from external interface |
 | Fork coordinate x_A | Approved datum coordinate |
 | Fork coordinate x_B | Approved datum coordinate |
 | Fork interface geometry | Drawing or CAD reference |
@@ -205,18 +205,19 @@ Each value must include its source: measurement, interface drawing, calculation 
 
 ## 11. Inputs Still Needed
 
-The functional external feature and the two operating states are now identified at concept level: the fork pushes a spring-loaded pivoting lever carrying a pawl; the spring-biased default state locks the ring gear in both directions, and fork actuation releases it. The detailed geometry and numerical separation between these states remain undefined.
+The functional external feature and the two operating states are identified at concept level, but detailed external lever/pawl design is deliberately deferred. The timing-cam module will initially be developed against an approved **5 mm provisional fork stroke**. This allows cam timing, displacement law and first-pass groove geometry to progress independently of the final lever design.
 
-The remaining interface-definition inputs are:
+The 5 mm baseline is adjustable. Later external-interface design must verify whether its lever travel and pawl clearance can be achieved with the available fork movement and force. If not, the fork stroke and cam profile will be revised together.
 
-1. A sketch, drawing or CAD view showing the fork contact point on the lever and the lever pivot.
-2. The lever's angular positions in the engaged and released states, or enough dimensions to derive them.
-3. Pawl engagement depth and the minimum clearance required to clear the ring-gear teeth, including tolerance and deflection allowances.
-4. The fork's intended contact feature (for example, a pad, pin, slot or clevis) and its datum.
-5. The spring arrangement and force direction, at least conceptually; spring rate and preload may remain TBD pending load analysis.
-6. The expected ring-gear torque/load conditions during locking and release, including whether release may be commanded while the pawl is torque-loaded.
+The following remain outside the current timing-module design task and may be completed later:
 
-The external locking mechanism remains outside the timing-cam module. Only its fork mating interface and required linear movement are used to derive the timing module's output stroke.
+1. Lever pivot and arm dimensions.
+2. Pawl engagement depth and release clearance.
+3. Spring type, preload and rate.
+4. Detailed fork-to-lever contact feature.
+5. Ring-gear torque/load conditions and release-under-load behaviour.
+
+The timing-cam module remains responsible for producing the specified linear fork displacement and timing; the external mechanism must be designed to suit or formally drive a revision to that output specification.
 
 ## 12. Stage 5 Review and Approval Gate
 
@@ -230,14 +231,15 @@ Before freezing the fork stroke, review and approve:
 - [ ] Position A is defined as a physical interface condition.
 - [ ] Position B is defined as a physical interface condition.
 - [ ] A repeatable fork measurement datum is identified.
-- [ ] The required travel S is derived from the two interface states.
+- [x] A 5 mm provisional fork stroke is approved for the first numerical cam-profile calculation and parametric CAD prototype; it remains adjustable.
+- [ ] The final required travel S is verified against the completed external interface.
 - [ ] Engagement and release clearances are accounted for.
 - [ ] Force directions and load envelope are identified or explicitly left TBD.
 - [ ] Guide reactions and the intended load path are understood.
 - [ ] The stroke fits the proposed independent module envelope.
 
-**Stage 5 outcome:** The fork's external actuation concept and functional states are now established. The fork pushes a spring-loaded pivoting lever carrying a pawl; spring bias provides the default engaged state, and fork actuation produces release. The engaged locking geometry must restrain the ring gear in both directions. The detailed fork-to-lever contact geometry, lever pivot geometry, engagement depth, release clearance, force envelope and numerical fork stroke remain TBD. Stage 5 is therefore functionally clarified but the numerical stroke is not yet approved.
+**Stage 5 outcome:** The functional external actuation concept is understood, but its detailed lever/pawl geometry is deferred. A 5 mm fork stroke is approved as a provisional baseline for the first numerical cam-profile calculation and parametric CAD prototype. Position A is defined as 0 mm and Position B as +5 mm in the local fork coordinate convention. This value is adjustable and is not a final external-interface or manufacturing requirement. Force, speed, transition angles, follower geometry and detailed groove dimensions remain open.
 
-**Next action:** Complete the interface sketch or drawing showing the fork, lever pivot, lever contact point and pawl positions in both states. Derive the required fork stroke from the lever movement and required pawl engagement/release clearances. Once the stroke and remaining numerical inputs are approved, proceed to Numerical Cam Profile Calculation and Parametric CAD Prototype. That work will also require transition-angle, speed, load and follower-geometry inputs.
+**Next action:** Proceed with the first numerical cam-profile calculation and parametric CAD prototype using S = 5 mm as an explicitly provisional output baseline. The external lever/pawl interface can be designed later around the fork's linear movement. Before any manufacturing release or final integration, revisit the stroke against the actual external interface and revise the cam profile if necessary.
 
 **Design control principle:** The fork stroke is an output-interface requirement. Derive it from the two required mechanical states; do not invent it from the cam.
