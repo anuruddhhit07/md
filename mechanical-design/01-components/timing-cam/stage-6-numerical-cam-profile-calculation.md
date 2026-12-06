@@ -383,11 +383,29 @@ No unique numerical groove profile or manufacturable solid can be released until
 - [ ] Validate groove offsets, pressure angle, curvature and clearances.
 - [ ] Create and inspect the first parametric OpenSCAD prototype.
 
+
+## 14. JavaScript Design Calculator
+
+A browser-based JavaScript calculator is maintained in the adjacent `calculator/` directory:
+
+- [Open calculator](./calculator/index.html)
+- [Calculator README](./calculator/README.md)
+- [Calculation core](./calculator/calculator-core.js)
+- [Automated core tests](./calculator/calculator-core.test.js)
+
+The calculator uses the controlled baseline from this document: 360° cam cycle, 10:1 input-to-cam ratio, Position A = 0 mm, Position B = +5 mm, 5 mm provisional stroke, and 70:30 stationary dwell ratio. The quintic 3-4-5 law is the initial working candidate; cycloidal motion remains available for comparison.
+
+The user supplies α and β. The calculator does not invent transition angles. It derives the total transition angle, remaining dwell, A/B dwell angles, segment boundaries, sampled fork displacement, angular derivative peaks, and input-shaft synchronization. Input RPM is optional and is used only for time-domain speed and acceleration calculations; it does not define the angular cam profile.
+
+The geometry input area keeps guide offset, roller radius and running clearance separate from the timing calculation. It reports the nominal offset `ρ = r_f + c` only when those inputs are supplied. It does not claim to validate pressure angle, curvature, groove-wall self-intersection, contact stress or manufacturability, and it does not generate a physical groove or CAD solid.
+
+The calculator core is independent of the browser UI and has Node.js built-in test coverage. The CSV export contains sampled fork motion and input synchronization, not manufacturing geometry.
+
 ## 13. Stage 6 Outcome and Next Gate
 
 Stage 6 has converted the provisional 5 mm stroke into an explicit piecewise displacement model and applied it to the quintic and cycloidal kinematic relationships. It has also defined how the resulting fork motion maps into the cam-local roller-centre path.
 
-**The result is a parameterized calculation basis, not yet a numerical cam geometry.** Transition angles, speed, guide offset, roller radius, clearance and loads remain necessary to produce and validate a unique groove.
+**The result is a parameterized calculation basis with a browser-based JavaScript timing/kinematics calculator; it is not yet a validated numerical groove or CAD geometry.** Transition angles, speed, guide offset, roller radius, clearance and loads remain necessary to produce and validate a unique groove.
 
 **Next action:** Establish the transition-angle selection basis and follower/cam layout inputs. Then generate the numerical roller-centre path, perform geometry checks, and build the first parametric OpenSCAD prototype.
 
